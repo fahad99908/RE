@@ -1,0 +1,192 @@
+/* إعدادات الخلفية العامة */
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #fce4ec; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    text-align: center;
+}
+
+/* حاوي المظروف والرسالة */
+.envelope-wrapper {
+    background-color: #f7cad0;
+    height: 380px;
+    width: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    overflow: hidden; 
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background-color: #f5a3a2;
+    margin-bottom: 40px;
+}
+
+/* غطاء المظروف العلوي */
+.top-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 130px solid #f49291;
+    transform-origin: top;
+    transition: transform 0.4s ease, z-index 0.2s ease;
+    z-index: 4;
+}
+
+/* جيب المظروف الأمامي */
+.pocket {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 140px solid #f5a3a2;
+    border-right: 140px solid #f5a3a2;
+    border-top: 90px solid transparent;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    height: 90px;
+    z-index: 3;
+}
+
+/* كود ورقة الرسالة البيضاء */
+.letter {
+    position: absolute;
+    background-color: #fff;
+    width: 92%;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+    top: 5px;
+    height: 95%;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.6s ease;
+    z-index: 2; 
+    direction: rtl; 
+}
+
+/* حاوي داخلي لتنظيم المسافات */
+.letter-content {
+    padding: 10px 8px;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+}
+
+/* تنسيق النصوص العامة */
+.words {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #4a4a4a;
+    text-align: center; 
+    line-height: 1.25;
+    white-space: normal; 
+    word-wrap: break-word;
+}
+
+.words.line1 {
+    color: #e91e63;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.words.content-text {
+    font-size: 11px;
+    color: #555;
+}
+
+.words.content-text2 {
+    font-size: 11px;
+    color: #555;
+}
+
+.words.footer-text {
+    font-size: 10.5px;
+    color: #333;
+    font-weight: bold;
+    border-top: 1px dashed #f8bbd0;
+    padding-top: 3px;
+}
+
+/* تنسيق السطر الإضافي الأخير */
+.words.PS-text {
+    font-size: 10px;
+    color: #e91e63;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* تأثير فتح الرسالة والإغلاق */
+.envelope-wrapper.open .top-flap {
+    transform: rotateX(180deg);
+    z-index: 1; 
+}
+
+.envelope-wrapper.open .letter {
+    transform: translateY(-155px); /* رفعنا الرسالة للأعلى أكثر ليظهر السطر الجديد بوضوح */
+    z-index: 5; 
+}
+
+/* تصميم القلوب المتطايرة */
+.heart {
+    position: absolute;
+    bottom: 50px;
+    font-size: 20px;
+    color: #ff4081;
+    opacity: 0;
+    z-index: 6; 
+    animation: flyUp 2s ease-in-out forwards;
+    pointer-events: none; 
+}
+
+@keyframes flyUp {
+    0% {
+        transform: translateY(0) translateX(0) scale(0.5);
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-270px) translateX(var(--x-move)) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* الأزرار */
+.buttons button {
+    background-color: #ffffff;
+    color: #e91e63;
+    border: 2px solid #e91e63;
+    padding: 10px 25px;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 8px;
+    margin: 0 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.buttons button:hover {
+    background-color: #e91e63;
+    color: #ffffff;
+}
